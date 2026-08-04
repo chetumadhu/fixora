@@ -1,0 +1,376 @@
+{
+  "info": {
+    "name": "Fixora API",
+    "description": "AI-assisted Smart Home Service Platform — REST API collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "customer_token", "value": "" },
+    { "key": "technician_token", "value": "" },
+    { "key": "admin_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/register/customer",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aditi Sharma\",\n  \"email\": \"aditi@example.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"customer123\",\n  \"address\": \"Wakad, Pune\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Technician",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/register/technician",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rajesh Kumar\",\n  \"email\": \"rajesh@example.com\",\n  \"phone\": \"9812345678\",\n  \"password\": \"technician123\",\n  \"address\": \"Pune\",\n  \"experience_years\": 5,\n  \"skills\": \"Wiring, Fan Repair\",\n  \"category_id\": 1,\n  \"availability\": \"Mon-Sat 9am-7pm\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@fixora.com\",\n  \"password\": \"madhuri123@\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/forgot-password",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@fixora.com\"\n}" }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/reset-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@fixora.com\",\n  \"reset_code\": \"123456\",\n  \"new_password\": \"newpassword123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Troubleshooting",
+      "item": [
+        { "name": "List Problems", "request": { "method": "GET", "url": "{{base_url}}/api/troubleshoot/problems" } },
+        {
+          "name": "Start Diagnosis",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/troubleshoot/start",
+            "body": { "mode": "raw", "raw": "{\n  \"problem_key\": \"fan_not_working\"\n}" }
+          }
+        },
+        {
+          "name": "Answer Diagnosis Question",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/troubleshoot/answer",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"<session_id_from_start>\",\n  \"question_id\": \"q1\",\n  \"answer\": \"Spins but very slowly\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Services & Categories",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{base_url}}/api/services/categories" } },
+        { "name": "List Services", "request": { "method": "GET", "url": "{{base_url}}/api/services" } },
+        { "name": "Get Service by ID", "request": { "method": "GET", "url": "{{base_url}}/api/services/1" } },
+        {
+          "name": "Create Category (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": "{{base_url}}/api/services/categories",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Gardening\",\n  \"icon\": \"leaf\",\n  \"description\": \"Lawn and garden maintenance\",\n  \"base_price_min\": 300,\n  \"base_price_max\": 2000\n}" }
+          }
+        },
+        {
+          "name": "Create Service (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": "{{base_url}}/api/services",
+            "body": { "mode": "raw", "raw": "{\n  \"category_id\": 1,\n  \"name\": \"Ceiling Fan Installation\",\n  \"description\": \"New fan installation\",\n  \"price_min\": 150,\n  \"price_max\": 400\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Technicians",
+      "item": [
+        { "name": "List Approved Technicians", "request": { "method": "GET", "url": "{{base_url}}/api/technicians" } },
+        {
+          "name": "My Technician Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{technician_token}}" }],
+            "url": "{{base_url}}/api/technicians/me"
+          }
+        },
+        {
+          "name": "My Technician Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{technician_token}}" }],
+            "url": "{{base_url}}/api/technicians/me/bookings"
+          }
+        },
+        {
+          "name": "My Technician Reviews",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{technician_token}}" }],
+            "url": "{{base_url}}/api/technicians/me/reviews"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" }
+            ],
+            "url": "{{base_url}}/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_id\": 1,\n  \"technician_id\": null,\n  \"problem_description\": \"Fan making a humming noise\",\n  \"diagnosis_session_id\": null,\n  \"address\": \"123 MG Road, Pune\"\n}"
+            }
+          }
+        },
+        {
+          "name": "My Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/bookings/me"
+          }
+        },
+        {
+          "name": "Get Booking by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/bookings/<booking_id>"
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/bookings/<booking_id>/cancel"
+          }
+        },
+        {
+          "name": "Update Booking Status (Technician)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{technician_token}}" }
+            ],
+            "url": "{{base_url}}/api/bookings/<booking_id>/status",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"accepted\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile / Reviews / Complaints / Notifications",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/profile/me"
+          }
+        },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" }
+            ],
+            "url": "{{base_url}}/api/profile/me",
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"9999988888\"\n}" }
+          }
+        },
+        {
+          "name": "Create Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" }
+            ],
+            "url": "{{base_url}}/api/reviews",
+            "body": { "mode": "raw", "raw": "{\n  \"booking_id\": \"<booking_id>\",\n  \"rating\": 5,\n  \"comment\": \"Great service!\"\n}" }
+          }
+        },
+        {
+          "name": "List Technician Reviews",
+          "request": { "method": "GET", "url": "{{base_url}}/api/reviews/technician/<technician_id>" }
+        },
+        {
+          "name": "Create Complaint",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" }
+            ],
+            "url": "{{base_url}}/api/complaints",
+            "body": { "mode": "raw", "raw": "{\n  \"booking_id\": \"<booking_id>\",\n  \"subject\": \"Technician arrived late\",\n  \"description\": \"Technician arrived 2 hours after scheduled time.\"\n}" }
+          }
+        },
+        {
+          "name": "My Complaints",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/complaints/me"
+          }
+        },
+        {
+          "name": "My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/notifications/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/admin/stats"
+          }
+        },
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/admin/customers"
+          }
+        },
+        {
+          "name": "Toggle Customer Active",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/admin/customers/<user_id>/toggle-active"
+          }
+        },
+        {
+          "name": "List All Technicians",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/admin/technicians?status=pending"
+          }
+        },
+        {
+          "name": "Approve/Reject Technician",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": "{{base_url}}/api/admin/technicians/<technician_id>/status",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"approved\"\n}" }
+          }
+        },
+        {
+          "name": "List All Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/admin/bookings"
+          }
+        },
+        {
+          "name": "List All Reviews",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/admin/reviews"
+          }
+        },
+        {
+          "name": "List All Complaints",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/admin/complaints"
+          }
+        },
+        {
+          "name": "Update Complaint Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": "{{base_url}}/api/admin/complaints/<complaint_id>/status",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"resolved\"\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}
